@@ -31,6 +31,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog"
+import { PageHeader } from "@/components/layout/page-header"
 
 export default function SettingsPage() {
   const { user } = useAuth()
@@ -69,10 +70,10 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="page-title">Settings</h1>
-        <p className="text-sm text-muted-foreground">Account and user management.</p>
-      </div>
+      <PageHeader
+        title="Settings"
+        description="Account, roles, and user management."
+      />
 
       <Card>
         <CardHeader>

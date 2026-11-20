@@ -6,6 +6,18 @@ export function formatMoney(value) {
   })
 }
 
+export function formatCompactKes(value) {
+  const n = Number(value ?? 0)
+  const abs = Math.abs(n)
+  if (abs >= 1_000_000) {
+    return `KES ${(n / 1_000_000).toFixed(1)}M`
+  }
+  if (abs >= 1_000) {
+    return `KES ${(n / 1_000).toFixed(1)}K`
+  }
+  return `KES ${n.toLocaleString("en-KE", { maximumFractionDigits: 0 })}`
+}
+
 export function statusVariant(status) {
   switch (status) {
     case "pending":

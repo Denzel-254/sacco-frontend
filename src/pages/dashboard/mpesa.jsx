@@ -23,6 +23,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge"
+import { PageHeader } from "@/components/layout/page-header"
 
 export default function MpesaPage() {
   const queryClient = useQueryClient()
@@ -35,11 +36,11 @@ export default function MpesaPage() {
 
   const transactionsQuery = useQuery({
     queryKey: ["mpesa-transactions"],
-    queryFn: () => api.get("/mpesa/transactions?limit=100"),
+    queryFn: () => api.get("/lipa/transactions?limit=100"),
   })
 
   const stkMutation = useMutation({
-    mutationFn: (payload) => api.post("/mpesa/stkpush", payload),
+    mutationFn: (payload) => api.post("/lipa/stkpush", payload),
     onSuccess: (data) => {
       toast.success("STK push sent — ask the member to enter their PIN")
       queryClient.invalidateQueries({ queryKey: ["mpesa-transactions"] })
@@ -65,12 +66,10 @@ export default function MpesaPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="page-title">M-PESA</h1>
-        <p className="text-sm text-muted-foreground">
-          Trigger STK Push requests and monitor C2B payments reconciled to members.
-        </p>
-      </div>
+      <PageHeader
+        title="M-PESA"
+        description="Trigger STK Push requests and monitor C2B payments reconciled to members."
+      />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
@@ -111,7 +110,7 @@ export default function MpesaPage() {
                 <Label htmlFor="m-ref">Account reference</Label>
                 <Input
                   id="m-ref"
-                  placeholder="MBR-000001 or LON-000001"
+                  placeholder="MBR000001"
                   value={stkForm.account_reference}
                   onChange={(e) =>
                     setStkForm({ ...stkForm, account_reference: e.target.value })
@@ -137,18 +136,14 @@ export default function MpesaPage() {
           </CardHeader>
           <CardContent className="space-y-3 text-sm text-muted-foreground">
             <p>
-              <strong className="text-foreground">C2B (automatic):</strong> member pays via
-              Paybill using their member number as the account. The backend receives the
-              callback and records the deposit automatically.
+              <strong className="text-foreground">Paybill:</strong> member opens M-PESA →
+              Lipa na M-PESA → Paybill, enters your business number, then account{" "}
+              <span className="font-mono text-foreground">MBR000001</span> (no hyphen), then
+              amount and PIN. Money is posted to their savings automatically.
             </p>
             <p>
-              <strong className="text-foreground">STK Push (manual):</strong> you initiate a
-              request here, the member enters their PIN, and the callback is recorded
-              against the loan or member.
-            </p>
-            <p className="text-xs">
-              In sandbox, only whitelisted test numbers work. Confirm your Daraja
-              credentials are configured in <code>backend .env</code>.
+              <strong className="text-foreground">STK Push:</strong> staff sends a prompt from
+              this page using the same member number. After PIN, the deposit is recorded.
             </p>
           </CardContent>
         </Card>
@@ -202,7 +197,12 @@ export default function MpesaPage() {
                   <TableCell className="font-mono text-xs">
                     {t.mpesa_receipt || "—"}
                   </TableCell>
-                  <TableCell>#{t.member_id}</TableCell>
+                  <TableCell>
+                    <p className="font-mono text-xs">{t.member_number || `Member #${t.member_id}`}</p>
+                    {t.member_name && (
+                      <p className="text-[11px] text-muted-foreground">{t.member_name}</p>
+                    )}
+                  </TableCell>
                   <TableCell className="text-right">KES {formatMoney(t.amount)}</TableCell>
                   <TableCell>
                     <Badge variant={t.status === "completed" ? "default" : "secondary"}>

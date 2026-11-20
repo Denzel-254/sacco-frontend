@@ -107,8 +107,10 @@ export default function LoanDetail() {
           </div>
           <p className="text-sm text-muted-foreground">
             <Link to={`/dashboard/members/${loan.member_id}`} className="hover:underline">
-              View member
+              {loan.member_name || "View member"}
+              {loan.member_number ? ` · ${loan.member_number}` : ""}
             </Link>
+            {loan.purpose ? ` · ${loan.purpose}` : ""}
           </p>
         </div>
 
@@ -164,7 +166,9 @@ export default function LoanDetail() {
             <Row label="Principal" value={`KES ${formatMoney(loan.principal)}`} />
             <Row label="Interest rate" value={`${loan.interest_rate}% p.a.`} />
             <Row label="Term" value={`${loan.term_months} months`} />
+            <Row label="Purpose" value={loan.purpose || "—"} />
             <Row label="Total repayable" value={`KES ${formatMoney(loan.total_repayable)}`} />
+            {loan.notes ? <Row label="Notes" value={loan.notes} /> : null}
           </CardContent>
         </Card>
 

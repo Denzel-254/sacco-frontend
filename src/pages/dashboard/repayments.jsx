@@ -18,6 +18,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge"
+import { PageHeader } from "@/components/layout/page-header"
 
 export default function RepaymentsPage() {
   const repaymentsQuery = useQuery({
@@ -33,12 +34,10 @@ export default function RepaymentsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="page-title">Repayments</h1>
-        <p className="text-sm text-muted-foreground">
-          Track loan repayments — record new payments from the loan detail page.
-        </p>
-      </div>
+      <PageHeader
+        title="Repayments"
+        description="Track loan repayments — record new payments from the loan detail page."
+      />
 
       <Card>
         <CardHeader>

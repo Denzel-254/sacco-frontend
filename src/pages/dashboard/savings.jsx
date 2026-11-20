@@ -24,6 +24,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { PageHeader } from "@/components/layout/page-header"
 
 function useSavingsForMembers(members) {
   return useQuery({
@@ -90,12 +91,10 @@ export default function SavingsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="page-title">Savings</h1>
-        <p className="text-sm text-muted-foreground">
-          Record deposits and withdrawals. Balances update instantly.
-        </p>
-      </div>
+      <PageHeader
+        title="Savings"
+        description="Record deposits and withdrawals. Balances update instantly."
+      />
 
       <Card>
         <CardHeader>
@@ -134,7 +133,12 @@ export default function SavingsPage() {
                 return (
                   <TableRow key={m.id}>
                     <TableCell className="font-mono text-xs">{m.member_number}</TableCell>
-                    <TableCell className="font-medium">{m.full_name}</TableCell>
+                    <TableCell className="font-medium">
+                      {m.full_name}
+                      {m.status !== "active" && (
+                        <span className="ml-2 text-[11px] font-normal capitalize text-destructive">{m.status}</span>
+                      )}
+                    </TableCell>
                     <TableCell className="text-right font-semibold">
                       {bal ? `KES ${formatMoney(bal.balance)}` : "—"}
                     </TableCell>
@@ -143,6 +147,7 @@ export default function SavingsPage() {
                       <Button
                         size="sm"
                         variant="outline"
+                        disabled={m.status !== "active"}
                         onClick={() => setOpenDialog({ type: "deposit", member: m })}
                         className="gap-1"
                       >
@@ -152,6 +157,7 @@ export default function SavingsPage() {
                       <Button
                         size="sm"
                         variant="outline"
+                        disabled={m.status !== "active"}
                         onClick={() => setOpenDialog({ type: "withdraw", member: m })}
                         className="gap-1"
                       >
