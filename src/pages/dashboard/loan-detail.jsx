@@ -96,7 +96,7 @@ export default function LoanDetail() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold tracking-tight font-mono">
+            <h1 className="page-title font-mono">
               {loan.loan_number}
             </h1>
             <span

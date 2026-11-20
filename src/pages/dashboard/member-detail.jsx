@@ -14,9 +14,9 @@ import { Separator } from "@/components/ui/separator"
 
 function Row({ label, value }) {
   return (
-    <div className="grid grid-cols-3 gap-4 py-2 text-sm">
+    <div className="grid grid-cols-1 gap-1 border-b border-border/60 py-3 text-sm last:border-0 sm:grid-cols-3 sm:gap-4">
       <div className="text-muted-foreground">{label}</div>
-      <div className="col-span-2 font-medium">{value ?? "—"}</div>
+      <div className="font-medium sm:col-span-2">{value ?? "—"}</div>
     </div>
   )
 }
@@ -53,8 +53,8 @@ export default function MemberDetail() {
       </div>
 
       <div>
-        <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-bold tracking-tight">{member.full_name}</h1>
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="page-title">{member.full_name}</h1>
           <Badge variant={member.status === "active" ? "default" : "destructive"}>
             {member.status}
           </Badge>

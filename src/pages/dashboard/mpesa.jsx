@@ -66,7 +66,7 @@ export default function MpesaPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">M-PESA</h1>
+        <h1 className="page-title">M-PESA</h1>
         <p className="text-sm text-muted-foreground">
           Trigger STK Push requests and monitor C2B payments reconciled to members.
         </p>
@@ -155,7 +155,7 @@ export default function MpesaPage() {
       </div>
 
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
+        <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <CardTitle>M-PESA transactions</CardTitle>
           <Button
             variant="outline"

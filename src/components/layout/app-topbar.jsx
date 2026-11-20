@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom"
-import { LogOut, User as UserIcon } from "lucide-react"
+import { LogOut, Menu, User as UserIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import {
@@ -13,7 +13,7 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { useAuth } from "@/hooks/use-auth"
 
-export function AppTopbar() {
+export function AppTopbar({ onMenuClick }) {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
 
@@ -30,26 +30,44 @@ export function AppTopbar() {
     .toUpperCase() ?? "?"
 
   return (
-    <header className="flex h-16 items-center justify-between border-b bg-background px-6">
-      <div className="text-sm text-muted-foreground">
-        Welcome back, <span className="font-medium text-foreground">{user?.full_name}</span>
+    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-border/60 bg-background/85 px-4 backdrop-blur-xl sm:px-6">
+      <div className="flex min-w-0 items-center gap-3">
+        <Button
+          variant="outline"
+          size="icon"
+          onClick={onMenuClick}
+          aria-label="Open navigation"
+          className="md:hidden"
+        >
+          <Menu className="h-5 w-5" />
+        </Button>
+        <div className="min-w-0">
+          <span className="block truncate text-base font-semibold tracking-tight md:hidden">
+            SakoBora
+          </span>
+          <span className="hidden truncate text-sm text-muted-foreground md:block">
+            Welcome back,{" "}
+            <span className="font-medium text-foreground">{user?.full_name}</span>
+          </span>
+        </div>
       </div>
-      <div className="flex items-center gap-2">
+
+      <div className="flex shrink-0 items-center gap-2">
         <ThemeToggle />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="gap-2">
-              <Avatar className="h-8 w-8">
+            <Button variant="ghost" className="gap-2 rounded-[var(--radius-xl)] px-2">
+              <Avatar className="h-9 w-9 ring-2 ring-primary/15">
                 <AvatarFallback>{initials}</AvatarFallback>
               </Avatar>
-              <span className="hidden sm:inline text-sm">{user?.full_name}</span>
+              <span className="hidden text-sm lg:inline">{user?.full_name}</span>
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56">
+          <DropdownMenuContent align="end" className="clay-card w-60">
             <DropdownMenuLabel>
               <div className="flex flex-col">
                 <span>{user?.full_name}</span>
-                <span className="text-xs text-muted-foreground font-normal">
+                <span className="text-xs font-normal text-muted-foreground">
                   {user?.email}
                 </span>
               </div>

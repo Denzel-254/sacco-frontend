@@ -70,7 +70,7 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
+        <h1 className="page-title">Settings</h1>
         <p className="text-sm text-muted-foreground">Account and user management.</p>
       </div>
 
@@ -99,7 +99,7 @@ export default function SettingsPage() {
 
       {isAdmin && (
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
+          <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <CardTitle>Team members</CardTitle>
               <CardDescription>Staff with access to this SACCO.</CardDescription>
@@ -189,7 +189,7 @@ export default function SettingsPage() {
               <select
                 value={form.role}
                 onChange={(e) => setForm({ ...form, role: e.target.value })}
-                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                className="clay-input border-0 h-10 w-full px-3.5 py-1 text-sm outline-none"
               >
                 <option value="teller">Teller</option>
                 <option value="loan_officer">Loan officer</option>

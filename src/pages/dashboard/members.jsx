@@ -95,7 +95,7 @@ export default function MembersPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Members</h1>
+          <h1 className="page-title">Members</h1>
           <p className="text-sm text-muted-foreground">
             {membersQuery.isLoading
               ? "Loading…"

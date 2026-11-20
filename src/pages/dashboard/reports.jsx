@@ -43,7 +43,7 @@ export default function ReportsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Reports</h1>
+        <h1 className="page-title">Reports</h1>
         <p className="text-sm text-muted-foreground">
           Health snapshot, income, and 30-day cash flow.
         </p>
@@ -99,21 +99,23 @@ export default function ReportsPage() {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={cashflow}>
                   <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-                  <XAxis dataKey="date" className="text-xs" />
+                  <XAxis dataKey="date" className="text-xs" minTickGap={24} />
                   <YAxis className="text-xs" />
                   <Tooltip
                     contentStyle={{
-                      background: "hsl(var(--popover))",
-                      border: "1px solid hsl(var(--border))",
-                      borderRadius: 8,
+                      background: "var(--popover)",
+                      border: "1px solid var(--border)",
+                      borderRadius: 14,
+                      boxShadow: "var(--clay-shadow-sm)",
+                      color: "var(--popover-foreground)",
                     }}
                     formatter={(v) => `KES ${formatMoney(v)}`}
                   />
-                  <Bar dataKey="inflow" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="inflow" fill="var(--primary)" radius={[6, 6, 2, 2]} />
                   <Bar
                     dataKey="outflow"
-                    fill="hsl(var(--destructive))"
-                    radius={[4, 4, 0, 0]}
+                    fill="var(--destructive)"
+                    radius={[6, 6, 2, 2]}
                   />
                 </BarChart>
               </ResponsiveContainer>

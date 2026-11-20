@@ -33,10 +33,10 @@ export default function Login() {
     <div className="min-h-screen flex items-center justify-center bg-muted/30 px-4">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold">
+          <div className="clay-tile mb-3 flex h-11 w-11 items-center justify-center bg-primary text-base font-bold text-primary-foreground">
             S
           </div>
-          <CardTitle className="text-2xl">Sign in to Sako</CardTitle>
+          <CardTitle className="text-2xl">Sign in to SakoBora</CardTitle>
           <CardDescription>Enter your credentials to access your SACCO dashboard.</CardDescription>
         </CardHeader>
         <CardContent>

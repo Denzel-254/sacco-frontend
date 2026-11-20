@@ -57,7 +57,7 @@ export default function Landing() {
           <div className="mx-auto max-w-3xl text-center">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-background/80 px-4 py-1.5 text-sm text-muted-foreground backdrop-blur">
               <span className="h-2 w-2 rounded-full bg-success animate-pulse" />
-              Built for Kenyan SACCOs
+              SakoBora · Built for Kenyan SACCOs
             </div>
             <h1 className="text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl">
               Modern banking for your{" "}
@@ -96,9 +96,9 @@ export default function Landing() {
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {features.map(({ icon: Icon, title, description }) => (
-              <Card key={title} className="border-border/60 transition-all hover:border-primary/40 hover:shadow-lg">
+              <Card key={title} className="transition-transform duration-200 hover:-translate-y-1">
                 <CardHeader>
-                  <div className="mb-2 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <div className="clay-tile mb-2 inline-flex h-11 w-11 items-center justify-center bg-primary/10 text-primary">
                     <Icon className="h-5 w-5" />
                   </div>
                   <CardTitle className="text-lg">{title}</CardTitle>
@@ -149,7 +149,7 @@ export default function Landing() {
 
       <footer className="border-t py-8">
         <div className="container mx-auto max-w-6xl px-6 text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} Sako. Built for SACCOs, by people who understand SACCOs.
+          © {new Date().getFullYear()} SakoBora. Built for SACCOs, by people who understand SACCOs.
         </div>
       </footer>
     </div>

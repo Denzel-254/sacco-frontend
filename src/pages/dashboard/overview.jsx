@@ -12,18 +12,18 @@ function StatCard({ title, value, icon: Icon, hint, tone = "default" }) {
       : "bg-primary/10 text-primary"
 
   return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
+    <Card className="transition-transform duration-200 hover:-translate-y-1">
+      <CardHeader className="flex flex-row items-center justify-between gap-3 pb-2">
         <CardTitle className="text-sm font-medium text-muted-foreground">
           {title}
         </CardTitle>
-        <div className={`flex h-9 w-9 items-center justify-center rounded-lg ${toneClass}`}>
-          <Icon className="h-4 w-4" />
+        <div className={`clay-tile flex h-11 w-11 shrink-0 items-center justify-center ${toneClass}`}>
+          <Icon className="h-5 w-5" />
         </div>
       </CardHeader>
       <CardContent>
-        <div className="text-2xl font-bold">{value}</div>
-        {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
+        <div className="text-3xl font-bold tracking-tight">{value}</div>
+        {hint && <p className="mt-1.5 text-xs text-muted-foreground">{hint}</p>}
       </CardContent>
     </Card>
   )
@@ -48,7 +48,7 @@ export default function Overview() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Overview</h1>
+        <h1 className="page-title">Overview</h1>
         <p className="text-sm text-muted-foreground">
           A snapshot of your SACCO's current state.
         </p>
@@ -88,11 +88,25 @@ export default function Overview() {
           <CardTitle>Getting started</CardTitle>
           <CardDescription>Where to go from here.</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-2 text-sm text-muted-foreground">
-          <p>• Add a member from the Members page.</p>
-          <p>• Record a savings deposit for them.</p>
-          <p>• Create a loan, then approve and disburse it.</p>
-          <p>• Log repayments as they come in.</p>
+        <CardContent>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {[
+              "Add a member from the Members page.",
+              "Record a savings deposit for them.",
+              "Create a loan, then approve and disburse it.",
+              "Log repayments as they come in.",
+            ].map((step, index) => (
+              <li
+                key={step}
+                className="clay-card-soft flex items-start gap-3 px-3.5 py-3 text-sm text-muted-foreground"
+              >
+                <span className="clay-tile flex size-7 shrink-0 items-center justify-center bg-primary/10 text-xs font-bold text-primary">
+                  {index + 1}
+                </span>
+                <span className="pt-0.5">{step}</span>
+              </li>
+            ))}
+          </ul>
         </CardContent>
       </Card>
     </div>

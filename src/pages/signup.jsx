@@ -8,12 +8,12 @@ export default function Signup() {
     <div className="min-h-screen flex items-center justify-center bg-muted/30 px-4">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold">
+          <div className="clay-tile mb-3 flex h-11 w-11 items-center justify-center bg-primary text-base font-bold text-primary-foreground">
             S
           </div>
           <CardTitle className="text-2xl">Account setup</CardTitle>
           <CardDescription>
-            Sako accounts are provisioned by your SACCO administrator.
+            SakoBora accounts are provisioned by your SACCO administrator.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -28,7 +28,7 @@ export default function Signup() {
             </p>
           </div>
           <div className="text-sm text-muted-foreground">
-            If you're the SACCO owner setting up Sako for the first time, your admin account
+            If you're the SACCO owner setting up SakoBora for the first time, your admin account
             has been seeded on the backend. Sign in to continue.
           </div>
           <Link to="/login" className="block">

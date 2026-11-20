@@ -91,7 +91,7 @@ export default function SavingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Savings</h1>
+        <h1 className="page-title">Savings</h1>
         <p className="text-sm text-muted-foreground">
           Record deposits and withdrawals. Balances update instantly.
         </p>
@@ -138,7 +138,8 @@ export default function SavingsPage() {
                     <TableCell className="text-right font-semibold">
                       {bal ? `KES ${formatMoney(bal.balance)}` : "—"}
                     </TableCell>
-                    <TableCell className="text-right space-x-2">
+                    <TableCell>
+                      <div className="flex flex-wrap justify-end gap-2">
                       <Button
                         size="sm"
                         variant="outline"
@@ -157,6 +158,7 @@ export default function SavingsPage() {
                         <Minus className="h-3.5 w-3.5" />
                         Withdraw
                       </Button>
+                      </div>
                     </TableCell>
                   </TableRow>
                 )
@@ -195,7 +197,7 @@ export default function SavingsPage() {
               <select
                 value={paymentMethod}
                 onChange={(e) => setPaymentMethod(e.target.value)}
-                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                className="clay-input border-0 h-10 w-full px-3.5 py-1 text-sm outline-none"
               >
                 <option value="cash">Cash</option>
                 <option value="mpesa">M-PESA</option>
